@@ -113,9 +113,9 @@
 
 <script>
     // 3. 初始化 Supabase
-    const SUPABASE_URL = 'https://cpxiccfjhpbttkcjoqdt.supabase.co/rest/v1/';
+    const SUPABASE_URL = 'https://cpxiccfjhpbttkcjoqdt.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_nvC6Uc_uRvsp0gji_bs7-Q_Or7QE_E9';
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     // 全局变量
     let map = new AMap.Map('mapContainer', { zoom: 11 });
@@ -136,7 +136,7 @@
     // 步骤 A：从 Supabase 加载数据
     async function loadData() {
         showToast("正在加载数据库数据...");
-        const { data, error } = await supabase.from('stations').select('*');
+        const { data, error } = await db.from('stations').select('*');
         if (error) {
             console.error('加载错误', error);
             showToast("数据加载失败");
@@ -303,7 +303,7 @@
         let [lng, lat] = coords.split(',').map(s => parseFloat(s.trim()));
 
         showToast("正在保存到数据库...");
-        const { data, error } = await supabase.from('stations').insert([
+        const { data, error } = await db.from('stations').insert([
             { name: name, lng: lng, lat: lat, description: desc }
         ]).select();
 
